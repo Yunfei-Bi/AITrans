@@ -1,0 +1,121 @@
+====================================
+AI Translation 桌面应用打包指南
+====================================
+
+已修复问题：
+✓ 路由问题（BrowserRouter → HashRouter）
+✓ 资源路径配置（使用相对路径）
+✓ 桌面应用配置完成
+
+====================================
+快速开始（推荐）
+====================================
+
+方法1：使用自动化脚本（最简单）
+---------------------------------
+1. 右键点击 "install-and-build.ps1"
+2. 选择 "使用 PowerShell 运行"
+3. 按照提示选择操作
+
+或在 PowerShell 中运行：
+   .\install-and-build.ps1
+
+
+方法2：使用批处理脚本
+---------------------------------
+双击运行 "build-quick.bat"
+
+
+方法3：手动操作
+---------------------------------
+在 PowerShell 或命令提示符中：
+
+1. 安装依赖：
+   npm install
+
+2. 测试应用：
+   npm run tauri:dev
+
+3. 打包应用：
+   npm run tauri:build
+
+
+====================================
+前置要求
+====================================
+
+必须安装：
+1. Node.js 18+ (https://nodejs.org/)
+2. Rust (https://www.rust-lang.org/tools/install)
+
+快速安装命令：
+   winget install OpenJS.NodeJS
+   
+对于 Rust，运行下载的 rustup-init.exe 即可。
+
+安装后记得重启 PowerShell！
+
+
+====================================
+打包结果位置
+====================================
+
+打包完成后，安装程序在：
+
+📦 MSI 安装包（推荐）：
+   src-tauri\target\release\bundle\msi\
+   AI Translation_1.0.0_x64_zh-CN.msi
+
+📦 NSIS 安装包：
+   src-tauri\target\release\bundle\nsis\
+   AI Translation_1.0.0_x64-setup.exe
+
+📦 绿色版（免安装）：
+   src-tauri\target\release\aitrans.exe
+
+
+====================================
+遇到问题？
+====================================
+
+问题：界面是空白的
+解决：✓ 已修复！现在使用 HashRouter
+
+问题：编译失败
+解决：
+   cd src-tauri
+   cargo clean
+   cd ..
+   npm run tauri:build
+
+问题：依赖安装失败
+解决：
+   del /s /q node_modules
+   del package-lock.json
+   npm install
+
+问题：需要 Visual Studio Build Tools
+下载：https://visualstudio.microsoft.com/visual-cpp-build-tools/
+选择 "Desktop development with C++"
+
+
+====================================
+详细文档
+====================================
+
+📖 QUICK_BUILD.md - 5分钟快速指南
+📖 BUILD.md - 完整构建文档
+📖 README.md - 项目说明
+
+
+====================================
+技术支持
+====================================
+
+如有问题，请查看：
+- BUILD.md 中的"常见问题解决"部分
+- Tauri 官方文档: https://tauri.app/
+
+
+祝你打包顺利！🚀
+

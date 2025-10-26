@@ -1,0 +1,24 @@
+import { HelmetProvider, Helmet } from "react-helmet-async";
+import { Toaster } from "sonner";
+
+const PageMeta = ({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) => (
+  <Helmet>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </Helmet>
+);
+
+export const AppWrapper = ({ children }: { children: React.ReactNode }) => (
+  <HelmetProvider>
+    {children}
+    <Toaster position="top-center" richColors />
+  </HelmetProvider>
+);
+
+export default PageMeta;
